@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bài test hướng nghiệp Holland</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Be Vietnam Pro',sans-serif;
+background-image:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+
+background:rgba(255,255,255,0.95);
+width:90%;
+max-width:650px;
+
+padding:35px;
+border-radius:18px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+
+text-align:center;
+
+animation:fade 0.5s;
+
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1}
+}
+
+h1{color:#2d3de0}
+
+.note{
+font-size:14px;
+color:#666;
+margin-top:10px;
+}
+
+.progress{
+background:#eee;
+height:10px;
+border-radius:10px;
+margin:20px 0;
+}
+
+.bar{
+height:10px;
+background:#2d3de0;
+width:0%;
+border-radius:10px;
+transition:0.4s;
+}
+
+img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+button{
+
+width:100%;
+padding:13px;
+margin:8px 0;
+
+border:none;
+border-radius:12px;
+
+background:#2d3de0;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+background:#1a27b8;
+transform:scale(1.05);
+}
+
+.back{background:#888}
+.home{background:#16a085}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b6bde6e34.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="app">
+
+<h1>Chào mừng bạn đến với bài test hướng nghiệp Holland</h1>
+
+<p class="note">Nguyễn Thị Lan Phương - 12I</p>
+
+<button onclick="startTest()">Bắt đầu bài test</button>
+
+</div>
+
+<script>
+
+let score={R:0,I:0,A:0,S:0,E:0,C:0}
+let history=[]
+let step=0
+
+let questions=[
+
+["https://images.unsplash.com/photo-1581092335397-9583eb92d232","Tôi có tính tự lập, năng động","R"],
+["https://images.unsplash.com/photo-1492724441997-5dc865305da7","Tôi có lối sống ngăn nắp","R"],
+["https://images.unsplash.com/photo-1518770660439-4636190af475","Tôi thích làm việc với máy móc, dụng cụ","R"],
+["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee","Tôi thích làm việc ngoài trời","R"],
+
+["https://images.unsplash.com/photo-1532094349884-543bc11b234d","Tôi có óc phân tích","I"],
+["https://images.unsplash.com/photo-1504384308090-c894fdcc538d","Tôi có óc quan sát","I"],
+["https://images.unsplash.com/photo-1516321318423-f06f85e504b3","Tôi thích tìm tòi, khám phá","I"],
+["https://1office.vn/wp-content/uploads/2024/12/Ky-nang-phan-tich-la-gi.png","Tôi thích điều tra, phân tích và giải quyết vấn đề","I"],
+
+["https://images.unsplash.com/photo-1513364776144-60967b0f800f","Tôi giàu trí tưởng tượng","A"],
+["https://images.unsplash.com/photo-1517694712202-14dd9538aa97","Tôi có khả năng nghệ thuật","A"],
+["https://images.unsplash.com/photo-1510915228340-29c85a43dcfe","Tôi thích sự cải tiến, đổi mới","A"],
+["https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2024/10/23/sang-tao-la-gi-careerviet-17296700023101793301906-20-0-439-800-crop-17296700288431340710437.png","Tôi thích làm việc sáng tạo","A"],
+
+["https://images.unsplash.com/photo-1522202176988-66273c2fd55f","Tôi làm việc có trách nhiệm","S"],
+["https://images.unsplash.com/photo-1529156069898-49953e39b3ac","Tôi quan tâm đến người khác","S"],
+["https://images.unsplash.com/photo-1521737604893-d14cc237f11d","Tôi thích làm việc cộng đồng","S"],
+["https://images2.thanhnien.vn/528068263637045248/2023/4/1/1-16803297714901038944585.jpg","Tôi thích nói chuyện trước đám đông","S"],
+
+["https://media.dolenglish.vn/PUBLIC/MEDIA/11f10494-97c0-4163-bb1c-893b6eff69d7.jpg","Tôi là người năng động","E"],
+["https://yogaismylife.vn/wp-content/uploads/2024/12/kien-tri-va-co-chap-2.webp","Tôi kiên trì trong công việc","E"],
+["https://images.unsplash.com/photo-1559136555-9303baea8ebd","Tôi thích làm việc nhóm","E"],
+["https://images.unsplash.com/photo-1507679799987-c73779587ccf","Tôi thích lãnh đạo người khác","E"],
+
+["https://images.unsplash.com/photo-1554224155-6726b3ff858f","Tôi cẩn thận trong công việc","C"],
+["https://talentbold.com/Upload/news/20210315/162342735_ky-nang-lap-ke-hoach-quan-trong-nhu-the-nao-trong-cong-viec-1.jpeg","Tôi thích làm việc theo kế hoạch","C"],
+["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmfiB2JmtYGYIUyFoTSnCBk0x_1AK6JXQQwg&s","Tôi thích làm việc với số liệu","C"],
+["https://images.unsplash.com/photo-1454165804606-c3d57bc86b40","Tôi thích công việc văn phòng, thống kê","C"]
+
+]
+
+function startTest(){
+
+document.getElementById("app").innerHTML=
+
+'<h1>Bài test sở thích nghề nghiệp</h1>'+
+
+'<div class="progress"><div class="bar" id="bar"></div></div>'+
+
+'<img id="img">'+
+
+'<h3 id="question"></h3>'+
+
+'<button onclick="answer(0)">Không phù hợp</button>'+
+
+'<button onclick="answer(1)">Phù hợp</button>'+
+
+'<button onclick="answer(2)">Rất phù hợp</button>'+
+
+'<button class="back" onclick="back()">Quay lại câu trước</button>'
+
+showQuestion()
+
+}
+
+function showQuestion(){
+
+document.getElementById("question").innerText=questions[step][1]
+
+document.getElementById("img").src=questions[step][0]
+
+let percent=((step+1)/questions.length)*100
+
+document.getElementById("bar").style.width=percent+"%"
+
+}
+
+function answer(value){
+
+let type=questions[step][2]
+
+score[type]+=value
+
+history.push([type,value])
+
+step++
+
+if(step<questions.length){
+
+showQuestion()
+
+}else{
+
+showResult()
+
+}
+
+}
+
+function back(){
+
+if(step>0){
+
+step--
+
+let last=history.pop()
+
+score[last[0]]-=last[1]
+
+showQuestion()
+
+}
+
+}
+
+function showResult(){
+
+let sorted = Object.entries(score).sort((a,b)=>b[1]-a[1])
+
+let best = sorted[0][0]
+
+let title=""
+let explain=""
+
+if(best=="R"){
+title="Nhóm Kỹ thuật (Realistic)"
+explain="Bạn thích làm việc với máy móc, công cụ và các hoạt động thực hành. Bạn thường năng động, thích làm việc ngoài trời và giải quyết các vấn đề kỹ thuật.<br><br><b>Nghề phù hợp:</b> Kỹ sư cơ khí, kỹ sư điện, công nghệ thông tin, xây dựng, kỹ thuật ô tô."
+}
+
+if(best=="I"){
+title="Nhóm Nghiên cứu (Investigative)"
+explain="Bạn có tư duy logic, thích phân tích, tìm tòi và khám phá tri thức mới. Bạn phù hợp với các công việc cần nghiên cứu và giải quyết vấn đề.<br><br><b>Nghề phù hợp:</b> Nhà khoa học, bác sĩ, lập trình viên, nhà nghiên cứu, chuyên gia dữ liệu."
+}
+
+if(best=="A"){
+title="Nhóm Nghệ thuật (Artistic)"
+explain="Bạn có trí tưởng tượng phong phú, yêu thích sáng tạo và thể hiện ý tưởng cá nhân. Bạn phù hợp với các lĩnh vực nghệ thuật và thiết kế.<br><br><b>Nghề phù hợp:</b> Thiết kế đồ họa, họa sĩ, kiến trúc sư, nhà văn, nhạc sĩ, truyền thông."
+}
+
+if(best=="S"){
+title="Nhóm Xã hội (Social)"
+explain="Bạn thích giúp đỡ, hỗ trợ và làm việc với con người. Bạn thường có khả năng giao tiếp tốt và dễ đồng cảm với người khác.<br><br><b>Nghề phù hợp:</b> Giáo viên, bác sĩ, tư vấn tâm lý, công tác xã hội, điều dưỡng."
+}
+
+if(best=="E"){
+title="Nhóm Quản lý – Kinh doanh (Enterprising)"
+explain="Bạn thích lãnh đạo, tổ chức công việc và thuyết phục người khác. Bạn phù hợp với môi trường kinh doanh và quản lý.<br><br><b>Nghề phù hợp:</b> Quản trị kinh doanh, marketing, kinh doanh, quản lý doanh nghiệp, khởi nghiệp."
+}
+
+if(best=="C"){
+title="Nhóm Nghiệp vụ (Conventional)"
+explain="Bạn là người cẩn thận, thích làm việc theo quy trình và tổ chức dữ liệu. Bạn phù hợp với các công việc hành chính và phân tích số liệu.<br><br><b>Nghề phù hợp:</b> Kế toán, tài chính, ngân hàng, hành chính văn phòng, thống kê."
+}
+
+document.getElementById("app").innerHTML=
+
+"<h1>Kết quả của bạn</h1>"+
+
+"<h2>"+title+"</h2>"+
+
+"<div style='text-align:left;margin-top:20px'>"+explain+"</div>"+
+
+"<button class='home' onclick='location.reload()'>Làm lại bài test</button>"
+
+}
+
+
+</script>
+
+</body>
+</html>
